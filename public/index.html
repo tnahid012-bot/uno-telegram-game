@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#101827">
+  <title>UNO - تناهيد</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header><div class="logo">UNO</div><div><h1>لعبة أونو</h1><p>العب مع أصدقائك داخل تيليجرام</p></div></header>
+    <section id="home" class="panel">
+      <label>اسم اللاعب</label>
+      <input id="playerName" maxlength="20" placeholder="اكتب اسمك">
+      <button id="createBtn" class="primary">إنشاء غرفة جديدة</button>
+      <div class="join-row"><input id="roomCode" maxlength="4" placeholder="رمز الغرفة"><button id="joinBtn">انضمام</button></div>
+      <p class="hint">اللعبة من لاعبين إلى 4 لاعبين.</p>
+    </section>
+    <section id="lobby" class="panel hidden">
+      <div class="room-head"><span>رمز الغرفة</span><strong id="roomCodeLabel">----</strong><button id="copyBtn">نسخ</button></div>
+      <h2>اللاعبون</h2><div id="lobbyPlayers" class="players"></div>
+      <p class="hint">شارك رمز الغرفة مع أصدقائك. تبدأ اللعبة عند وجود لاعبين على الأقل.</p>
+      <button id="startBtn" class="primary">ابدأ اللعبة</button>
+    </section>
+    <section id="table" class="panel hidden">
+      <div class="game-top"><div id="players" class="players"></div><div class="direction" id="direction">↻</div></div>
+      <div class="center-table">
+        <div class="deck-back">UNO</div>
+        <div class="discard" id="discard"></div>
+        <div class="active-color" id="activeColor"></div>
+      </div>
+      <div id="turnMessage" class="turn-message"></div>
+      <div id="timerMessage" class="turn-message"></div>
+      <div class="actions">
+        <button id="drawBtn">اسحب ورقة</button>
+        <button id="unoBtn" class="uno">UNO!</button>
+      </div>
+      <h3>أوراقك</h3><div id="hand" class="hand"></div>
+    </section>
+    <div id="notice" class="notice hidden"></div>
+    <div id="colorPicker" class="color-picker hidden">
+      <p>اختر اللون</p>
+      <div>
+        <button data-color="red" class="red"></button><button data-color="yellow" class="yellow"></button>
+        <button data-color="green" class="green"></button><button data-color="blue" class="blue"></button>
+      </div>
+    </div>
+    <footer>UNO Mini App · نسخة تجريبية أولية</footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
